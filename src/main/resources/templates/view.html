@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" th:content="${recipe.description}">
+    <title th:text="${recipe.title} + ' — Рецепты'">Рецепт</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="container narrow">
+    <a class="back" th:href="@{/}">← Все рецепты</a>
+
+    <article>
+        <header class="recipe-header">
+            <p class="eyebrow">Рецепт</p>
+            <h1 th:text="${recipe.title}">Название</h1>
+            <p class="lead" th:text="${recipe.description}">Описание</p>
+        </header>
+
+        <div class="recipe-layout">
+            <aside class="ingredients">
+                <h2>Ингредиенты</h2>
+                <!--/* Ингредиенты хранятся строкой через запятую — разбиваем на список. */-->
+                <ul>
+                    <li th:each="i : ${#strings.listSplit(recipe.ingredients, ',')}"
+                        th:if="${!#strings.isEmpty(#strings.trim(i))}"
+                        th:text="${#strings.trim(i)}">Ингредиент</li>
+                </ul>
+            </aside>
+
+            <section class="steps">
+                <h2>Приготовление</h2>
+                <!--/* CSS white-space: pre-line сохраняет переносы строк из textarea. */-->
+                <p th:text="${recipe.steps}">Шаги</p>
+            </section>
+        </div>
+
+        <div class="more">
+            <!--/* prev/next приходят из RecipeController; если соседа нет, ссылка не выводится. */-->
+            <nav class="recipe-nav" th:if="${prev != null or next != null}">
+                <a class="recipe-nav-link prev" th:if="${prev != null}"
+                   th:href="@{/recipe/{id}(id=${prev.id})}">
+                    <span class="recipe-nav-label">← Предыдущий</span>
+                    <span class="recipe-nav-title" th:text="${prev.title}">Название</span>
+                </a>
+                <a class="recipe-nav-link next" th:if="${next != null}"
+                   th:href="@{/recipe/{id}(id=${next.id})}">
+                    <span class="recipe-nav-label">Следующий →</span>
+                    <span class="recipe-nav-title" th:text="${next.title}">Название</span>
+                </a>
+            </nav>
+        </div>
+    </article>
+</main>
+
+<footer class="site-footer">
+    <p><a th:href="@{/}">Рецепты</a> · приятного аппетита</p>
+</footer>
+</body>
+</html>

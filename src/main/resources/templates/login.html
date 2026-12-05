@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Вход — Рецепты</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="auth-wrap">
+    <div class="auth-card">
+        <p class="eyebrow">Аккаунт</p>
+        <h1>Вход</h1>
+        <p class="auth-sub">Войдите, чтобы открыть рецепты.</p>
+
+        <!--/* Сообщения зависят от параметров URL: ?required, ?registered, ?logout, ?error. */-->
+        <p class="flash" th:if="${param.required}">Чтобы смотреть рецепты, войдите или зарегистрируйтесь.</p>
+        <p class="flash" th:if="${param.registered}">Регистрация прошла успешно. Теперь войдите.</p>
+        <p class="flash" th:if="${param.logout}">Вы вышли из аккаунта.</p>
+        <p class="flash error-flash" th:if="${param.error}">Неверное имя пользователя или пароль.</p>
+
+        <!--/* POST /login обрабатывает Spring Security, а не контроллер. */-->
+        <form class="stack" th:action="@{/login}" method="post">
+            <div class="field">
+                <label for="username">Имя пользователя</label>
+                <input id="username" name="username" autocomplete="username" required autofocus>
+            </div>
+            <div class="field">
+                <label for="password">Пароль</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" required>
+            </div>
+            <button class="btn" type="submit">Войти</button>
+        </form>
+
+        <p class="auth-alt">Нет аккаунта? <a th:href="@{/register}">Зарегистрироваться</a></p>
+    </div>
+</main>
+</body>
+</html>

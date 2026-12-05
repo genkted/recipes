@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Простые домашние рецепты на каждый день">
+    <title>Рецепты — просто и вкусно</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="container">
+    <section class="hero">
+        <p class="eyebrow">Домашняя кухня</p>
+        <h1>Простые рецепты<br>на каждый день</h1>
+        <p class="lead">Проверенные блюда из доступных продуктов — без лишней суеты.</p>
+    </section>
+
+    <!--/* Плашка видна только гостю: sec:authorize проверяет вход. */-->
+    <p class="notice" sec:authorize="!isAuthenticated()">
+        Рецепты открываются после входа.
+        <a th:href="@{/register}">Зарегистрируйтесь</a> или <a th:href="@{/login}">войдите</a>.
+    </p>
+
+    <!--/* th:each повторяет карточку для каждого рецепта из модели. */-->
+    <section class="grid">
+        <article class="card" th:each="r : ${recipes}">
+            <div>
+                <h2><a th:href="@{/recipe/{id}(id=${r.id})}" th:text="${r.title}">Название</a></h2>
+                <p th:text="${r.description}">Описание</p>
+            </div>
+            <a class="card-link" th:href="@{/recipe/{id}(id=${r.id})}">Смотреть рецепт →</a>
+        </article>
+    </section>
+
+    <!--/* Если список пуст, показываем подсказку вместо карточек. */-->
+    <p class="empty" th:if="${#lists.isEmpty(recipes)}">
+        Пока нет рецептов. <a th:href="@{/admin}">Добавить первый</a>
+    </p>
+</main>
+
+<footer class="site-footer">
+    <p>Рецепты · домашняя кухня без лишних сложностей</p>
+</footer>
+</body>
+</html>

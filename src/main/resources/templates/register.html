@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Регистрация — Рецепты</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="auth-wrap">
+    <div class="auth-card">
+        <p class="eyebrow">Аккаунт</p>
+        <h1>Регистрация</h1>
+        <p class="auth-sub">Создайте аккаунт, чтобы смотреть рецепты.</p>
+
+        <!--/* th:object связывает форму с RegisterForm, th:field — с полями. */-->
+        <form class="stack" th:action="@{/register}" th:object="${form}" method="post">
+            <div class="field">
+                <label for="username">Имя пользователя</label>
+                <input id="username" th:field="*{username}" autocomplete="username" placeholder="От 3 до 30 символов">
+                <p class="error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}">Ошибка</p>
+            </div>
+            <div class="field">
+                <label for="password">Пароль</label>
+                <input id="password" th:field="*{password}" type="password" autocomplete="new-password" placeholder="Минимум 6 символов">
+                <p class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Ошибка</p>
+            </div>
+            <div class="field">
+                <label for="confirmPassword">Повторите пароль</label>
+                <input id="confirmPassword" th:field="*{confirmPassword}" type="password" autocomplete="new-password">
+                <p class="error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}">Ошибка</p>
+            </div>
+            <button class="btn" type="submit">Зарегистрироваться</button>
+        </form>
+
+        <p class="auth-alt">Уже есть аккаунт? <a th:href="@{/login}">Войти</a></p>
+    </div>
+</main>
+</body>
+</html>

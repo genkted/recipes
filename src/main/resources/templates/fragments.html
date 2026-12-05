@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="ru">
+<body>
+<!--/* Общая шапка для всех страниц. Подключается через th:replace. */-->
+<header class="site-header" th:fragment="header">
+    <a class="brand" th:href="@{/}">Рецепты<span>.</span></a>
+    <nav>
+        <!--/* Имя вошедшего пользователя; для гостя блок не выводится. */-->
+        <span class="user" sec:authorize="isAuthenticated()" sec:authentication="name">пользователь</span>
+        <!--/* Ссылка на админку видна только роли ADMIN. */-->
+        <a class="admin-link" th:href="@{/admin}" sec:authorize="hasRole('ADMIN')">Админка</a>
+        <!--/* Выход — POST-форма: Spring Security проверяет CSRF-токен. */-->
+        <form class="logout-form" th:action="@{/logout}" method="post" sec:authorize="isAuthenticated()">
+            <button class="link-btn" type="submit">Выйти</button>
+        </form>
+        <!--/* Для гостя показываем вход и регистрацию. */-->
+        <a class="admin-link" th:href="@{/login}" sec:authorize="!isAuthenticated()">Войти</a>
+        <a class="admin-link accent" th:href="@{/register}" sec:authorize="!isAuthenticated()">Регистрация</a>
+    </nav>
+</header>
+</body>
+</html>
