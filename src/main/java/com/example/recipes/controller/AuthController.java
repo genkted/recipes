@@ -1,8 +1,9 @@
-package com.example.recipes;
+package com.example.recipes.controller;
 
+import com.example.recipes.model.RegisterForm;
+import com.example.recipes.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -18,8 +19,7 @@ import java.util.Objects;
 @RequiredArgsConstructor
 public class AuthController {
 
-    private final UserRepository users;
-    private final PasswordEncoder encoder;
+    private final UserService userService;
 
     // GET /login: отдаём свою страницу.
     // POST /login обрабатывает фильтр Spring Security.
@@ -47,7 +47,7 @@ public class AuthController {
             result.rejectValue("confirmPassword", "mismatch", "Пароли не совпадают");
         }
         // Имя должно быть уникальным; в таблице также стоит unique.
-        if (!username.isBlank() && users.existsByUsername(username)) {
+        if (!username.isBlank() && userService.existsByUsername(username)) {
             result.rejectValue("username", "exists", "Это имя уже занято");
         }
         // Есть ошибки — возвращаем форму с сообщениями и введёнными данными.
@@ -55,8 +55,8 @@ public class AuthController {
             return "register";
         }
 
-        // Пароль хешируется перед сохранением; роль всегда USER.
-        users.save(new AppUser(null, username, encoder.encode(form.getPassword()), "USER"));
+        // Хеширование пароля и роль USER — внутри сервиса.
+        userService.register(username, form.getPassword());
         return "redirect:/login?registered";
     }
 }

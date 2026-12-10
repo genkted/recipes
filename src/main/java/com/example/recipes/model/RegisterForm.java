@@ -1,4 +1,4 @@
-package com.example.recipes;
+package com.example.recipes.model;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

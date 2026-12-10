@@ -1,5 +1,6 @@
-package com.example.recipes;
+package com.example.recipes.config;
 
+import com.example.recipes.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

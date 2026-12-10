@@ -1,4 +1,4 @@
-package com.example.recipes;
+package com.example.recipes.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;

@@ -1,5 +1,6 @@
-package com.example.recipes;
+package com.example.recipes.repository;
 
+import com.example.recipes.model.AppUser;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
@@ -14,4 +15,7 @@ public interface UserRepository extends JpaRepository<AppUser, Long> {
 
     // Проверка при регистрации, чтобы не создать дубль.
     boolean existsByUsername(String username);
+
+    // Сколько пользователей с указанной ролью — нужно для защиты последнего админа.
+    long countByRole(String role);
 }

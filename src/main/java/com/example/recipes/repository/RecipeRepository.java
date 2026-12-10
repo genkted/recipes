@@ -1,5 +1,6 @@
-package com.example.recipes;
+package com.example.recipes.repository;
 
+import com.example.recipes.model.Recipe;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

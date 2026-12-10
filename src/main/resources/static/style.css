@@ -203,6 +203,9 @@ h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.15; 
     padding-bottom: 2rem;
 }
 
+/* Правая колонка админки: рецепты и пользователи друг под другом. */
+.admin-side { display: grid; gap: 1.5rem; }
+
 .panel {
     padding: 1.6rem;
     background: var(--surface);
@@ -266,6 +269,18 @@ h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.15; 
 .admin-list a { font-weight: 600; text-decoration: none; }
 .admin-list a:hover { color: var(--accent); }
 .admin-list small { display: block; margin-top: .15rem; color: var(--muted); font-size: .85rem; }
+
+/* Пометки "это вы" и "единственный админ" в списке пользователей. */
+.tag {
+    display: inline-block;
+    margin-top: .35rem;
+    padding: .1rem .55rem;
+    background: #f6eee5;
+    border: 1px solid #ead8c5;
+    border-radius: 999px;
+    color: #6b4a2f;
+    font-size: .75rem;
+}
 
 .danger {
     padding: .4rem .8rem;
