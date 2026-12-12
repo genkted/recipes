@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Удаление рецептов — Админка</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="container">
+    <a class="back" th:href="@{/admin}">← Админка</a>
+
+    <div class="admin-head">
+        <div>
+            <p class="eyebrow">Рецепты</p>
+            <h1>Удаление рецептов</h1>
+        </div>
+        <p class="count" th:text="'Всего: ' + ${#lists.size(recipes)}">0</p>
+    </div>
+
+    <p class="flash" th:if="${message}" th:text="${message}">Рецепт удалён</p>
+    <p class="flash error-flash" th:if="${error}" th:text="${error}">Ошибка</p>
+
+    <section class="panel">
+        <div class="panel-head">
+            <h2>Все рецепты</h2>
+            <a class="btn small" th:href="@{/admin/recipes/new}">Добавить рецепт</a>
+        </div>
+
+        <!--/* Каждое удаление — отдельная POST-форма с CSRF-токеном. */-->
+        <ul class="admin-list">
+            <li th:each="r : ${recipes}">
+                <div>
+                    <a th:href="@{/recipe/{id}(id=${r.id})}" th:text="${r.title}">Название</a>
+                    <small th:text="${r.description}">Описание</small>
+                </div>
+                <form th:action="@{/admin/recipes/{id}/delete(id=${r.id})}" method="post"
+                      onsubmit="return confirm('Удалить рецепт?');">
+                    <button class="danger" type="submit">Удалить</button>
+                </form>
+            </li>
+        </ul>
+        <p class="empty" th:if="${#lists.isEmpty(recipes)}">
+            Рецептов пока нет. <a th:href="@{/admin/recipes/new}">Добавить первый</a>
+        </p>
+    </section>
+</main>
+</body>
+</html>

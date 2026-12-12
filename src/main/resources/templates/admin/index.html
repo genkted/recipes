@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Админка — Рецепты</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="container">
+    <div class="admin-head">
+        <div>
+            <p class="eyebrow">Управление</p>
+            <h1>Админка</h1>
+        </div>
+        <p class="count" th:text="'Рецептов: ' + ${recipeCount} + ' · Пользователей: ' + ${userCount}">
+            0</p>
+    </div>
+
+    <!--/* Flash-сообщения после действий на внутренних страницах. */-->
+    <p class="flash" th:if="${message}" th:text="${message}">Сохранено</p>
+    <p class="flash error-flash" th:if="${error}" th:text="${error}">Ошибка</p>
+
+    <!--/* Каждый раздел — отдельная страница со своей задачей. */-->
+    <section class="admin-actions">
+        <a class="admin-card" th:href="@{/admin/recipes/new}">
+            <p class="eyebrow">Рецепты</p>
+            <h2>Добавить рецепт</h2>
+            <p>Название, описание, ингредиенты и шаги приготовления.</p>
+            <span class="card-link">Открыть форму →</span>
+        </a>
+        <a class="admin-card" th:href="@{/admin/recipes}">
+            <p class="eyebrow">Рецепты</p>
+            <h2>Удалить рецепт</h2>
+            <p>Список всех рецептов с кнопкой удаления у каждого.</p>
+            <span class="card-link">Открыть список →</span>
+        </a>
+        <a class="admin-card" th:href="@{/admin/users}">
+            <p class="eyebrow">Пользователи</p>
+            <h2>Удалить пользователя</h2>
+            <p>Аккаунты сайта; себя и последнего админа удалить нельзя.</p>
+            <span class="card-link">Открыть список →</span>
+        </a>
+    </section>
+</main>
+</body>
+</html>

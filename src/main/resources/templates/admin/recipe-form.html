@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Новый рецепт — Админка</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="container container-narrow">
+    <a class="back" th:href="@{/admin}">← Админка</a>
+
+    <div class="admin-head">
+        <div>
+            <p class="eyebrow">Рецепты</p>
+            <h1>Новый рецепт</h1>
+        </div>
+    </div>
+
+    <section class="panel">
+        <!--/* @Valid проверяет Recipe; ошибки выводятся под соответствующими полями. */-->
+        <form class="stack" th:action="@{/admin/recipes}" th:object="${recipe}" method="post">
+            <div class="field">
+                <label for="title">Название</label>
+                <input id="title" th:field="*{title}" placeholder="Например, паста карбонара">
+                <p class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}">Ошибка</p>
+            </div>
+            <div class="field">
+                <label for="description">Краткое описание</label>
+                <input id="description" th:field="*{description}" placeholder="О чём этот рецепт">
+                <p class="error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}">Ошибка</p>
+            </div>
+            <div class="field">
+                <label for="ingredients">Ингредиенты</label>
+                <textarea id="ingredients" th:field="*{ingredients}" rows="3"
+                          placeholder="Через запятую: мука, молоко, яйца"></textarea>
+                <p class="error" th:if="${#fields.hasErrors('ingredients')}" th:errors="*{ingredients}">Ошибка</p>
+            </div>
+            <div class="field">
+                <label for="steps">Приготовление</label>
+                <textarea id="steps" th:field="*{steps}" rows="6"
+                          placeholder="Каждый шаг с новой строки"></textarea>
+                <p class="error" th:if="${#fields.hasErrors('steps')}" th:errors="*{steps}">Ошибка</p>
+            </div>
+            <div class="form-actions">
+                <button class="btn" type="submit">Сохранить рецепт</button>
+                <a class="link-btn" th:href="@{/admin}">Отмена</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Удаление пользователей — Админка</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="container">
+    <a class="back" th:href="@{/admin}">← Админка</a>
+
+    <div class="admin-head">
+        <div>
+            <p class="eyebrow">Пользователи</p>
+            <h1>Удаление пользователей</h1>
+        </div>
+        <p class="count" th:text="'Всего: ' + ${#lists.size(users)}">0</p>
+    </div>
+
+    <p class="flash" th:if="${message}" th:text="${message}">Пользователь удалён</p>
+    <p class="flash error-flash" th:if="${error}" th:text="${error}">Ошибка</p>
+
+    <section class="panel">
+        <h2>Пользователи</h2>
+        <!--/* Себя и последнего админа удалить нельзя: кнопка не показывается,
+             а сервис дополнительно проверяет это на сервере. */-->
+        <ul class="admin-list">
+            <li th:each="u : ${users}">
+                <div>
+                    <span th:text="${u.username}">Логин</span>
+                    <small th:text="${u.role == 'ADMIN' ? 'Администратор' : 'Пользователь'}">Роль</small>
+                    <span class="tag" th:if="${u.username == currentUsername}">это вы</span>
+                    <span class="tag"
+                          th:if="${u.username != currentUsername and u.role == 'ADMIN' and adminCount == 1}">единственный админ</span>
+                </div>
+                <form th:action="@{/admin/users/{id}/delete(id=${u.id})}" method="post"
+                      th:if="${u.username != currentUsername and !(u.role == 'ADMIN' and adminCount == 1)}"
+                      onsubmit="return confirm('Удалить пользователя?');">
+                    <button class="danger" type="submit">Удалить</button>
+                </form>
+            </li>
+        </ul>
+        <p class="empty" th:if="${#lists.isEmpty(users)}">Пользователей нет.</p>
+    </section>
+</main>
+</body>
+</html>

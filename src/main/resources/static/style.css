@@ -195,16 +195,33 @@ h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.15; 
     font-size: .92rem;
 }
 
-.admin-layout {
+/* Обзор админки: карточки-ссылки на отдельные разделы. */
+.admin-actions {
     display: grid;
-    grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
-    gap: 1.5rem;
-    align-items: start;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.25rem;
     padding-bottom: 2rem;
 }
-
-/* Правая колонка админки: рецепты и пользователи друг под другом. */
-.admin-side { display: grid; gap: 1.5rem; }
+.admin-card {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    padding: 1.6rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.admin-card:hover {
+    transform: translateY(-3px);
+    border-color: #d9cbb9;
+    box-shadow: 0 14px 30px rgba(60, 40, 20, .08);
+}
+.admin-card .eyebrow { margin: 0; }
+.admin-card h2 { font-size: 1.3rem; letter-spacing: -.01em; }
+.admin-card p { margin: 0; color: var(--muted); font-size: .93rem; }
+.admin-card .card-link { margin-top: auto; padding-top: .5rem; }
 
 .panel {
     padding: 1.6rem;
@@ -213,6 +230,20 @@ h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.15; 
     border-radius: var(--radius);
 }
 .panel h2 { margin-bottom: 1.25rem; font-size: 1.2rem; }
+
+/* Заголовок панели и действие справа (например, «Добавить рецепт»). */
+.panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+.panel-head h2 { margin-bottom: 0; }
+
+/* Ряд кнопок под формой: сохранить и отмена. */
+.form-actions { display: flex; align-items: center; gap: .75rem; }
+.form-actions .link-btn { display: inline-block; text-decoration: none; }
 
 .stack { display: grid; gap: 1rem; }
 .field { display: grid; gap: .4rem; }
@@ -255,6 +286,7 @@ h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.15; 
     transition: background .15s;
 }
 .btn:hover { background: var(--accent-dark); }
+.btn.small { padding: .5rem 1rem; font-size: .88rem; white-space: nowrap; }
 
 .admin-list { margin: 0; padding: 0; list-style: none; }
 .admin-list li {
@@ -390,8 +422,7 @@ h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.15; 
 
 /* ---------- Адаптивность для узких экранов ---------- */
 @media (max-width: 760px) {
-    .recipe-layout,
-    .admin-layout { grid-template-columns: 1fr; }
+    .recipe-layout { grid-template-columns: 1fr; }
     .hero { padding-top: 2.5rem; }
     .admin-head { flex-direction: column; align-items: flex-start; }
     .site-header { flex-wrap: wrap; }
